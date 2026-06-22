@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hva Gjør Kebab Pizza Til Det Perfekte Norske Fredagsmåltid?</title>
+  <meta name="description" content="Kebab pizza er Norges uoffisielle fredagsfavoritt. Hos Fellini Pizza & Grill i Bodø får du den saftigste varianten – finn ut hvorfor dette er ukens beste måltid." />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+    :root {
+      --black:   #111010;
+      --offwhite:#f6f3ee;
+      --red:     #d93025;
+      --amber:   #e8a020;
+      --sand:    #e9e2d6;
+      --muted:   #7a736a;
+      --line:    #d8d0c4;
+      --card-bg: #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--offwhite);
+      color: var(--black);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-weight: 300;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--black);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 40px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .topbar .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .topbar .logo strong { color: var(--amber); }
+    .topbar nav { display: flex; gap: 24px; }
+    .topbar nav a {
+      color: #aaa;
+      font-size: 0.78rem;
+      text-decoration: none;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .topbar nav a:hover { color: var(--amber); }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--black);
+      padding: 0 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      min-height: 420px;
+      align-items: stretch;
+    }
+    @media (max-width: 680px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding: 0 20px; }
+      .hero-img { min-height: 240px; order: -1; }
+    }
+    .hero-text {
+      padding: 56px 40px 56px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 18px;
+    }
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 2px;
+      background: var(--amber);
+    }
+    .hero-text h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+      line-height: 1.15;
+      color: #fff;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .hero-text h1 em {
+      font-style: normal;
+      color: var(--amber);
+    }
+    .hero-text .intro {
+      color: #9a9390;
+      font-size: 0.92rem;
+      max-width: 380px;
+    }
+    .hero-img {
+      background: url('https://fellinipizza.no/?a=view&m=art&t=thumb&c=17844&ref=650x650') center/cover no-repeat;
+      position: relative;
+      min-height: 380px;
+    }
+    .hero-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--black) 0%, transparent 35%);
+    }
+
+    /* ── ARTICLE WRAPPER ── */
+    .wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+
+    p { margin-bottom: 1.3rem; }
+
+    /* ── FRIDAY BADGE ── */
+    .friday-badge {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--black);
+      color: #fff;
+      padding: 18px 24px;
+      border-radius: 6px;
+      margin-bottom: 2.4rem;
+    }
+    .friday-badge .day {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 2.8rem;
+      line-height: 1;
+      color: var(--amber);
+      letter-spacing: -0.04em;
+      flex-shrink: 0;
+    }
+    .friday-badge .day-text {
+      font-size: 0.85rem;
+      color: #aaa;
+      line-height: 1.5;
+    }
+    .friday-badge .day-text strong { color: #fff; display: block; font-size: 1rem; }
+
+    /* ── HEADINGS ── */
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      color: var(--black);
+      margin: 2.8rem 0 0.9rem;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--sand);
+    }
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--red);
+      margin: 1.8rem 0 0.5rem;
+    }
+
+    /* ── PULL QUOTE ── */
+    blockquote {
+      border-left: 3px solid var(--amber);
+      padding: 16px 22px;
+      margin: 2.2rem 0;
+      background: var(--card-bg);
+      border-radius: 0 6px 6px 0;
+      font-size: 1.12rem;
+      font-style: italic;
+      font-weight: 300;
+      color: #444;
+    }
+
+    /* ── WHY LIST ── */
+    .why-list {
+      list-style: none;
+      padding: 0;
+      margin: 1.4rem 0 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .why-list li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 14px 18px;
+    }
+    .why-list li .num {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--red);
+      line-height: 1;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+    .why-list li .txt strong { display: block; font-weight: 500; margin-bottom: 2px; }
+    .why-list li .txt { font-size: 0.93rem; }
+
+    /* ── COMBO CARDS ── */
+    .combo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin: 1.6rem 0 2rem;
+    }
+    .combo-card {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-bottom: 3px solid var(--amber);
+      border-radius: 6px;
+      padding: 18px 20px;
+    }
+    .combo-card .icon { font-size: 1.6rem; margin-bottom: 8px; }
+    .combo-card h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+    .combo-card p { font-size: 0.88rem; color: var(--muted); margin: 0; }
+
+    /* ── FACT BOX ── */
+    .fact-box {
+      background: var(--black);
+      color: #fff;
+      border-radius: 8px;
+      padding: 24px 28px;
+      margin: 2.2rem 0;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .fact-box .icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .fact-box p { color: #c8c2ba; font-size: 0.93rem; margin: 0; }
+    .fact-box p strong { color: var(--amber); display: block; margin-bottom: 6px; font-size: 1rem; }
+
+    /* ── CTA ── */
+    .cta-strip {
+      background: var(--red);
+      border-radius: 8px;
+      padding: 36px 32px;
+      text-align: center;
+      margin-top: 3.2rem;
+    }
+    .cta-strip h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: #fff;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .cta-strip p {
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 22px;
+      font-size: 0.95rem;
+    }
+    .cta-strip .btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .cta-strip a {
+      display: inline-block;
+      padding: 13px 28px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.92rem;
+      transition: opacity 0.2s;
+    }
+    .cta-strip a:hover { opacity: 0.88; }
+    .btn-white  { background: #fff; color: var(--red); }
+    .btn-outline { border: 1px solid rgba(255,255,255,0.5); color: #fff; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 28px 16px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+    footer a { color: var(--black); text-decoration: underline; text-underline-offset: 3px; }
+
+    a { color: var(--red); text-underline-offset: 3px; }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <a class="logo" href="https://fellinipizza.no"><strong>Fellini</strong> Pizza & Grill</a>
+  <nav>
+    <a href="https://fellinipizza.no/ac/aapningstider" target="_blank" rel="noopener">Åpningstider</a>
+    <a href="https://fellini.fline.no/shop" target="_blank" rel="noopener">Bestill nå</a>
+    <a href="https://maps.app.goo.gl/JfHD3nQxgVa2M7RZA" target="_blank" rel="noopener">Finn oss</a>
+  </nav>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    <div class="eyebrow">Fredagsfavoritt · Bodø</div>
+    <h1>Hva Gjør Kebab Pizza Til Det Perfekte <em>Norske Fredagsmåltid?</em></h1>
+    <p class="intro">Fredag i Norge betyr én ting for veldig mange: god mat, ingen stress og noe som faktisk smaker noe. Kebab pizza treffer alle tre.</p>
+  </div>
+  <div class="hero-img" role="img" aria-label="Fellini Pizza & Grill – kebab pizza i Bodø"></div>
+</div>
+
+<!-- ARTICLE -->
+<div class="wrapper">
+
+  <div class="friday-badge">
+    <div class="day">FRE</div>
+    <div class="day-text">
+      <strong>Fredagsmat er en norsk tradisjon</strong>
+      Og kebab pizza er blitt en selvskreven del av den – fra Bodø i nord til Kristiansand i sør.
+    </div>
+  </div>
+
+  <p>Det er noe med fredag i Norge. Arbeidsuken er over, ungene er hjemme, og ingen har egentlig lyst til å stå på kjøkkenet i timevis. Det er akkurat i det øyeblikket <strong>kebab pizza</strong> gjør seg gjeldende – ikke som et kompromiss, men som det faktiske høydepunktet i uken.</p>
+
+  <p>Hos <strong>Fellini Pizza & Grill</strong> på Mørkvedsentret i Bodø har dette vært hverdagen i mange år. Fredager er travle, og det er det en god grunn til.</p>
+
+  <h2>Hva Er Egentlig Kebab Pizza?</h2>
+
+  <p>Kebab pizza er kombinasjonen av to ting nordmenn allerede elsker – og det er kanskje derfor det funker så godt. Du får pizzabunnen med tomatsaus og ost i bunnen, og oppå det saftig kebabkjøtt, løk, paprika og kebabsaus. Noen varianter har også tzatziki eller chili på toppen.</p>
+
+  <blockquote>
+    Det er ikke fusion-mat som prøver for hardt. Det er to gode ting som tilfeldigvis passer perfekt sammen – og som nordmenn oppdaget for lenge siden.
+  </blockquote>
+
+  <p>Resultatet er en pizza som er kraftigere i smaken enn en klassisk Margherita, mer mettende enn en vanlig kebab, og som serveres varm rett fra ovnen på under 20 minutter.</p>
+
+  <h2>Hvorfor Passer Det Så Godt På Fredag?</h2>
+
+  <p>Det handler ikke bare om smak. Det handler om hva fredag faktisk betyr for folk – og hvordan kebab pizza møter det behovet bedre enn de fleste alternativer.</p>
+
+  <ul class="why-list">
+    <li>
+      <div class="num">1</div>
+      <div class="txt"><strong>Du er ferdig med å tenke</strong>Etter en lang arbeidsuke er ikke beslutningsevnen på topp. Kebab pizza er et trygt valg – du vet hva du får, og du vet at du liker det.</div>
+    </li>
+    <li>
+      <div class="num">2</div>
+      <div class="txt"><strong>Den metter skikkelig</strong>Kebabkjøtt er proteinrikt og fyller godt. Du sitter ikke og leter etter noe mer å spise 30 minutter etterpå.</div>
+    </li>
+    <li>
+      <div class="num">3</div>
+      <div class="txt"><strong>Den passer for hele familien</strong>Barna vil ha pizza. De voksne vil ha noe med litt mer smak. Kebab pizza er svaret som tilfredsstiller begge.</div>
+    </li>
+    <li>
+      <div class="num">4</div>
+      <div class="txt"><strong>Ingen oppvask</strong>Take away fra Fellini Pizza & Grill betyr at fredag faktisk er fri – også fra kjøkkenarbeid.</div>
+    </li>
+    <li>
+      <div class="num">5</div>
+      <div class="txt"><strong>Den er rimelig nok til å bli en vane</strong>God fredagsmat trenger ikke koste mye. Det er nettopp det som gjør det til en tradisjon, ikke bare en engangsting.</div>
+    </li>
+  </ul>
+
+  <h2>Hvilke Varianter Kan Du Velge Mellom?</h2>
+
+  <p>På Fellini Pizza & Grill er menyen satt sammen slik at du kan tilpasse måltidet til det du faktisk har lyst på. Her er noen av valgene du møter:</p>
+
+  <div class="combo-grid">
+    <div class="combo-card">
+      <div class="icon">🍕</div>
+      <h4>Stor kebab pizza</h4>
+      <p>For den som vil ha nok til middag – og kanskje litt til dagen etter.</p>
+    </div>
+    <div class="combo-card">
+      <div class="icon">🫓</div>
+      <h4>Innbakt kebab pizza</h4>
+      <p>Deigen foldet rundt fyllet. Saftig inni, sprøtt utenpå – annerledes og veldig god.</p>
+    </div>
+    <div class="combo-card">
+      <div class="icon">🥗</div>
+      <h4>Kebab + salat</h4>
+      <p>Vil du ha noe lettere? Kombiner med en frisk salat fra menyen.</p>
+    </div>
+    <div class="combo-card">
+      <div class="icon">👨‍👩‍👧</div>
+      <h4>Familiebestilling</h4>
+      <p>Kebab pizza til de voksne, barnemeny til de minste – alt på én bestilling.</p>
+    </div>
+  </div>
+
+  <h2>Kebab Pizza og Det Norske Fredagsritualet</h2>
+
+  <p>I Norge har fredagsmiddagen nesten religiøs status. Tacos fikk sin plass for 20 år siden. Kebab pizza er der nå. Det er ikke tilfeldig – det er fordi det treffer noe reelt: lysten på varm, smaksrik mat etter en lang uke, uten komplikasjoner.</p>
+
+  <div class="fact-box">
+    <div class="icon">📍</div>
+    <p><strong>Fellini Pizza & Grill – Mørkvedsentret, Bodø</strong>Du kan bestille online via nettbutikken på <a href="https://fellinipizza.no" target="_blank" rel="noopener" style="color:var(--amber)">fellinipizza.no</a>, eller ringe direkte på <strong style="color:#fff">755 33 400</strong>. Enkelt å nå, enten du kjører eller tar bussen til Mørkvedsentret.</p>
+  </div>
+
+  <p>Det som gjør Fellini Pizza & Grill til et godt valg fredag etter fredag, er konsistensen. Samme smak, samme kvalitet, samme kjøtt – og det er akkurat det du vil ha når du endelig setter deg ned etter uken.</p>
+
+  <h2>Et Lite Tips Til Fredagen</h2>
+
+  <p>Bestill litt tidligere enn du tror du trenger. Fredager er populære, og med nettbutikken på <a href="https://fellinipizza.no" target="_blank" rel="noopener">fellinipizza.no</a> kan du legge inn bestillingen mens du fortsatt er på vei hjem – og hente den varm og fersk når du ankommer Mørkvedsentret.</p>
+
+  <p><em>Kebab pizza er ikke bare mat. Det er slutten på arbeidsuken, starten på helgen, og den enkle gleden av å spise noe som faktisk smaker godt – sammen med dem du er glad i.</em></p>
+
+  <div class="cta-strip">
+    <h3>Klar for fredagens beste måltid?</h3>
+    <p>Bestill kebab pizza fra Fellini Pizza & Grill i Bodø – online eller på telefon.</p>
+    <div class="btn-row">
+      <a class="btn-white" href="https://fellini.fline.no/shop" target="_blank" rel="noopener">Bestill i nettbutikken</a>
+      <a class="btn-outline" href="https://maps.app.goo.gl/JfHD3nQxgVa2M7RZA" target="_blank" rel="noopener">Finn oss på Google Maps</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  &copy; Fellini Pizza & Grill &nbsp;·&nbsp; Mørkvedsentret 11, 8028 Bodø &nbsp;·&nbsp; Tlf: 755 33 400 &nbsp;·&nbsp;
+  <a href="https://fellinipizza.no" target="_blank" rel="noopener">fellinipizza.no</a>
+</footer>
+
+</body>
+</html>
